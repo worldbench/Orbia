@@ -89,7 +89,7 @@ The latest scores of all evaluated models are on the [project page leaderboard](
 
 **Submit your model:** generate videos for all 720 cases and email them to dongyue.lu@u.nus.edu and guianfang@u.nus.edu, with or without your own evaluation results. See the [submission guide](docs/submission.md).
 
-The generated videos of most evaluated models are available at [Orbia/Orbia-videos](https://huggingface.co/datasets/Orbia/Orbia-videos). The WorldCrafter-Fast videos and evaluation reports are released by its authors at [Drexubery/WorldCrafter-Fast-Orbia](https://huggingface.co/datasets/Drexubery/WorldCrafter-Fast-Orbia).
+The generated videos of most evaluated models are available at [Orbia/Orbia-videos](https://huggingface.co/datasets/Orbia/Orbia-videos). The WorldCrafter-Fast videos and evaluation reports are released by its authors at [Drexubery/WorldCrafter-Fast-Orbia](https://huggingface.co/datasets/Drexubery/WorldCrafter-Fast-Orbia). The Atlas videos and evaluation reports are released by World Labs at [mbanani/orbia-submission-atlas](https://huggingface.co/datasets/mbanani/orbia-submission-atlas).
 
 ## Installation
 
