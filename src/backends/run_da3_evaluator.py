@@ -119,7 +119,7 @@ RENDER_INTRINSICS = ("given", "predicted")
 
 def _build_real_backend(
     repo: Path, checkpoint: Path, device: str, *, resident_model=None,
-    render_intrinsics: str = "given",
+    render_intrinsics: str = "predicted",
 ) -> Callable[[dict, Path], None]:
     if render_intrinsics not in RENDER_INTRINSICS:
         raise ValueError(f"render_intrinsics must be one of {RENDER_INTRINSICS}")
@@ -298,8 +298,8 @@ def main() -> int:
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--device", default="cuda")
     parser.add_argument(
-        "--render-intrinsics", choices=RENDER_INTRINSICS, default="given",
-        help="intrinsics for the held-out renders (default: given)",
+        "--render-intrinsics", choices=RENDER_INTRINSICS, default="predicted",
+        help="intrinsics for the held-out renders (default: predicted)",
     )
     args = parser.parse_args()
 

@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from src.metrics.scoring import mean, normalize, error_score, CONFIG
+from src.metrics.scoring import mean, normalize, error_score, CONFIG, temporal_parts, temporal_geometric
 
 
 def window_bounds(duration, size=5.):
@@ -171,15 +171,7 @@ def calculate(case, info, frames, report, pose_cache, options, config, output, *
         control_keys = ['move','turn'] if control_profile == 'action_only' else ['translation','rotation','move','turn']
         dimensions = {'quality':combine(['hps','imaging','aesthetic']),
                       'control':combine(control_keys),'geometry':combine(['depth','feature','scale'])}
-        from src.metrics.scoring import retention
-        indicator_parts = {name:retention(values) for name,values in curves.items()}
-        def combine_parts(names):
-            valid = [indicator_parts[n] for n in names if indicator_parts[n] is not None]
-            return {k:mean(v[k] for v in valid) for k in ('level','retention')} if valid else None
-        indicator_parts['depth'] = combine_parts(['depth_short','depth_medium'])
-        indicator_parts['feature'] = combine_parts(['reproj_short','reproj_medium'])
-        parts = {'quality':combine_parts(['hps','imaging','aesthetic']),
-                 'control':combine_parts(control_keys),'geometry':combine_parts(['depth','feature','scale'])}
-        score = mean(.3*v['level']+.7*v['retention'] for v in parts.values()) if all(parts.values()) else None
-        result['temporal'] = dict(score=score,dimensions=dimensions,parts=parts,bounds=bounds,curves=curves)
+        parts = temporal_parts(curves, control_keys)
+        result['temporal'] = dict(dimensions=dimensions,parts=parts,bounds=bounds,curves=curves)
+        result['temporal']['score'] = temporal_geometric(result['temporal'])
     return result

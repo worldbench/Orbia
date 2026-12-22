@@ -27,7 +27,7 @@ def main():
     parser.add_argument('--input-revision', default='1')
     parser.add_argument('--geometry-root', type=Path, help='read-only geometry from an earlier run')
     parser.add_argument('--extra-site', action='append', default=[])
-    parser.add_argument('--gs-render-intrinsics', choices=('given', 'predicted'), default='given')
+    parser.add_argument('--gs-render-intrinsics', choices=('given', 'predicted'), default='predicted')
     args = parser.parse_args()
     if args.threads < 1:
         raise ValueError('threads must be positive')
@@ -215,7 +215,7 @@ def main():
                     gs_root = case_output/'da3'
                     gs_identity = gs_identity_for(geometry_identity, config, plan, info.frame_count)
                     gs_identity['pose_cache'] = [file_identity(p) for p in sorted((geometry/'evaluator_pose_cache').glob('*.npy'))]
-                    # Keyed only when changed, so caches from the default renders stay valid.
+                    # Missing key means given.
                     if args.gs_render_intrinsics != 'given':
                         gs_identity['render_intrinsics'] = args.gs_render_intrinsics
                     gs_ok = lambda: da3_artifact_complete(gs_root, context_count=options.da3_context_views, heldout_count=options.da3_heldout_views)

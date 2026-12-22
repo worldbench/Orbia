@@ -7,6 +7,8 @@
 [![Dataset](https://img.shields.io/badge/Dataset-HuggingFace-FF9D00?logo=huggingface&logoColor=white)](https://huggingface.co/datasets/Orbia/Orbia)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
+### **ICLR 2027**
+
 </div>
 
 ![ORBIA overview](assets/overview.png)
@@ -15,10 +17,12 @@
 
 ## Updates
 
-- **2026-12-08:** Added [Atlas](https://www.worldlabs.ai/blog/atlas) from World Labs to the [leaderboard](https://orbia-bench.github.io/#leaderboard), which is now kept on the project page.
+- **2026-12-22:** Released **ORBIA v1.1** with [release notes](docs/v1.1.md), added Canova-Space and [WorldVerse](https://world-verse.github.io), expanded [Orbia/Orbia-videos](https://huggingface.co/datasets/Orbia/Orbia-videos), and refreshed all 33 models on the [leaderboard](https://orbia-bench.github.io/#leaderboard).
+- **2026-12-17:** **ORBIA** has been accepted to **ICLR 2027**.
+- **2026-12-08:** Added [Atlas](https://www.worldlabs.ai/blog/atlas) from World Labs to the [leaderboard](https://orbia-bench.github.io/#leaderboard).
 - **2026-11-20:** Released the generated videos used in our evaluation at [Orbia/Orbia-videos](https://huggingface.co/datasets/Orbia/Orbia-videos).
 - **2026-11-04:** Added [Hy-Nomas](https://hy-nomas.hy.tencent.com/) to the leaderboard.
-- **2026-10-30:** Added [WorldCrafter-Fast](https://github.com/TencentARC/WorldCrafter) to the leaderboard.
+- **2026-10-30:** Added [WorldCrafter](https://github.com/TencentARC/WorldCrafter) to the leaderboard.
 
 ## Highlights
 
@@ -89,7 +93,7 @@ The latest scores of all evaluated models are on the [project page leaderboard](
 
 **Submit your model:** generate videos for all 720 cases and email them to dongyue.lu@u.nus.edu and guianfang@u.nus.edu, with or without your own evaluation results. See the [submission guide](docs/submission.md).
 
-The generated videos of most evaluated models are available at [Orbia/Orbia-videos](https://huggingface.co/datasets/Orbia/Orbia-videos). The WorldCrafter-Fast videos and evaluation reports are released by its authors at [Drexubery/WorldCrafter-Fast-Orbia](https://huggingface.co/datasets/Drexubery/WorldCrafter-Fast-Orbia). The Atlas videos and evaluation reports are released by World Labs at [mbanani/orbia-submission-atlas](https://huggingface.co/datasets/mbanani/orbia-submission-atlas).
+The generated videos of most evaluated models are hosted at [Orbia/Orbia-videos](https://huggingface.co/datasets/Orbia/Orbia-videos). Author-hosted videos and reports are also linked for [WorldCrafter](https://huggingface.co/datasets/Drexubery/WorldCrafter-Fast-Orbia), [Atlas](https://huggingface.co/datasets/mbanani/orbia-submission-atlas), and [WorldVerse](https://huggingface.co/datasets/Yuppie1204/WorldVerse-Orbia/tree/main/WorldVerse).
 
 ## Installation
 
@@ -166,9 +170,7 @@ python evaluate.py --videos videos/my-model --tiers T3 T4 --devices 0,1,2,3
 
 For each video, the evaluator recovers cameras and depth with DA3 (DA3 Streaming for long videos), computes the per-case metrics, and then normalizes and averages them into tier scores. For action-conditioned models add `--control-profile action_only`; for image+text-to-video models add `--group ti2v`.
 
-**3. Read the results.** Tier scores, Overall and ranks are written to `results/scores/scores.csv`, and per-case measurements to `results/<model>/results/<case_id>/report.json`. Each tier and Overall also has a `_geo` column that combines the same parts with weighted geometric means instead of arithmetic ones (averages over cases stay arithmetic), so a model weak on one part scores lower. Rerunning the command resumes unfinished cases.
-
-See [docs/evaluation.md](docs/evaluation.md) for all options and the scoring details.
+**3. Read the results.** Scores and ranks are written to `results/scores/scores.csv`, and per-case measurements to `results/<model>/results/<case_id>/report.json`. Rerunning the command resumes unfinished cases. See [docs/v1.1.md](docs/v1.1.md) for what changed in v1.1 and [docs/evaluation.md](docs/evaluation.md) for options and scoring details.
 
 ## Data Construction
 

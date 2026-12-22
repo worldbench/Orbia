@@ -105,7 +105,7 @@ def aggregate_directory(root, output):
 
 def evaluate(dataset, videos, config, output, devices='0', threads=4, stage='full', metrics=None,
              geometry_root=None, tiers=None, model=None, group='world', control_profile='pose_and_action',
-             gs_render_intrinsics='given'):
+             gs_render_intrinsics='predicted'):
     if tiers is not None and metrics is not None:
         raise ValueError('choose --tiers or --metrics, not both')
     selected_tiers = normalize_tiers(tiers) if metrics is None else None
