@@ -80,3 +80,5 @@ Upload the folder to Hugging Face (preferred), Google Drive, OneDrive or Baidu N
 - `meta.json` (and `results/scores/scores.json` for Path A) as attachments
 
 Please keep the link available until the model is listed. If something fails our checks, we will reply with the list of issues.
+
+Submitted videos are released publicly alongside the leaderboard entry so results remain verifiable. For Path A submissions hosted on a public repository (such as Hugging Face), we link your repository in the Leaderboard section of the [README](../README.md#leaderboard); otherwise, we host the submitted videos at [Orbia/Orbia-videos](https://huggingface.co/datasets/Orbia/Orbia-videos).
